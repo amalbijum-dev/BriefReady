@@ -4,7 +4,7 @@
 
 **Turn vague client requests into clear, confirmed project briefs.**
 
-Code Astra Hackathon · Round 1 · Team Remi
+Code Astra Hackathon · Round 2 · Team Remi
 
 [Live site](https://YOUR-SITE.onrender.com) · [Try the demo](https://YOUR-SITE.onrender.com/#demo)
 
