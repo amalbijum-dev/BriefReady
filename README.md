@@ -6,7 +6,7 @@
 
 Code Astra Hackathon · Round 1 · Team Remi
 
-[Live site]([https://YOUR-SITE.onrender.com](https://briefready-anw3.onrender.com/)) · [Try the demo](https://YOUR-SITE.onrender.com/#demo)
+[Live site](https://briefready-anw3.onrender.com) · [Try the demo](https://briefready-anw3.onrender.com/#demo)
 
 </div>
 
