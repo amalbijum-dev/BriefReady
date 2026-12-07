@@ -4,9 +4,9 @@
 
 **Turn vague client requests into clear, confirmed project briefs.**
 
-Code Astra Hackathon · Round 2 · Team Remi
+Code Astra Hackathon · Round 1 · Team Remi
 
-[Live site]([https://YOUR-SITE.onrender.com](https://briefready-anw3.onrender.com)) · [Try the demo]([https://YOUR-SITE.onrender.com/#demo](https://briefready-anw3.onrender.com/#demo))
+[Live site]([https://YOUR-SITE.onrender.com](https://briefready-anw3.onrender.com/)) · [Try the demo](https://YOUR-SITE.onrender.com/#demo)
 
 </div>
 
