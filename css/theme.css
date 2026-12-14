@@ -1,0 +1,48 @@
+/* ===== Dark mode + NVIDIA-style polish layer ===== */
+:root{--card:#fff;--navbg:rgba(255,255,255,.85);--glow:rgba(118,185,0,.18)}
+[data-theme=dark]{--bg:#0a0c0e;--bg2:#0f1215;--ink:#f3f5f7;--mut:#8b939b;--line:#23282d;--accd:#8fd61a;--okb:#0f2a1a;--warnb:#2b2210;--badb:#2c1414;--card:#14181c;--navbg:rgba(10,12,14,.82);color-scheme:dark}
+html,body{background:var(--bg)}body{transition:background .4s,color .4s}
+[data-theme=dark] .nav{background:var(--navbg)}
+[data-theme=dark] .btn:hover{background:var(--ink);color:#000}[data-theme=dark] .btn.pri:hover{background:#fff;color:#000;border-color:#fff}
+[data-theme=dark] .btn.g:hover{background:var(--card);color:var(--ink)}
+[data-theme=dark] #auth,[data-theme=dark] .form{background:var(--bg)}
+[data-theme=dark] .top,[data-theme=dark] .stats>div,[data-theme=dark] .card,[data-theme=dark] .txt,[data-theme=dark] .chk,[data-theme=dark] .chk select,[data-theme=dark] .note,[data-theme=dark] .fil button,[data-theme=dark] .brief,[data-theme=dark] .q,[data-theme=dark] .ph,[data-theme=dark] .msg,[data-theme=dark] .md,[data-theme=dark] .empty{background:var(--card);color:var(--ink)}
+[data-theme=dark] .msg.builder{background:#18260a;border-color:#355a0a}
+[data-theme=dark] .fil button.on,[data-theme=dark] .seg button.on{background:var(--acc);color:#000;border-color:var(--acc)}
+[data-theme=dark] .cite{color:#c3c9cf}[data-theme=dark] .note{color:#c3c9cf}
+[data-theme=dark] mark.hl-confirmed{background:#12381f}[data-theme=dark] mark.hl-unclear{background:#3a2c0b}[data-theme=dark] mark.hl-vague{background:#3d1717}
+[data-theme=dark] .vc{border-color:#5a2222}[data-theme=dark] .vc.done{border-color:#1f5a35}
+[data-theme=dark] .pbar .m{background:#2a3036}[data-theme=dark] .toast{background:#fff;color:#000}
+[data-theme=dark] .card.cl:hover{border-color:var(--acc)}[data-theme=dark] .tk.b{color:#8b939b}
+[data-theme=dark] .spin{border-color:#333;border-top-color:#fff}[data-theme=dark] .ghost{border-color:#2a3036}
+[data-theme=dark] .sec:not(.dark){background:var(--bg)}[data-theme=dark] footer{border-color:var(--line)}
+[data-theme=dark] textarea.f.t2.tb{background:var(--warnb)}
+/* toggle */
+#tt{position:fixed;right:20px;bottom:20px;z-index:700;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.18);transition:.3s;padding:0}
+#tt:hover{border-color:var(--acc);box-shadow:0 0 0 4px var(--glow),0 6px 24px rgba(0,0,0,.25)}#tt svg{width:20px;height:20px;position:absolute;transition:transform .5s cubic-bezier(.2,.9,.3,1.3),opacity .3s}
+#tt .su{opacity:0;transform:rotate(-90deg) scale(.4)}[data-theme=dark] #tt .su{opacity:1;transform:none}[data-theme=dark] #tt .mo{opacity:0;transform:rotate(90deg) scale(.4)}
+/* scroll progress + cursor glow */
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 0;z-index:900;box-shadow:0 0 12px var(--acc)}
+#cg{position:fixed;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s}
+/* hero: NVIDIA-style grid + green beam */
+.hero{background:var(--bg)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000,transparent);mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000,transparent);opacity:.7;animation:gd 14s linear infinite}
+@keyframes gd{to{background-position:64px 64px}}
+.hero .wrap{position:relative;z-index:2}
+.hero h1 .w:last-child,.hero h1 .ln:last-child .w{background:linear-gradient(90deg,var(--ink),var(--acc) 60%,#b6ff3a);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 6s ease-in-out infinite alternate}
+@keyframes sh{to{background-position:100% 0}}
+.hero .lbl:before{content:"";display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:.6rem;animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 7px transparent;opacity:.5}0%{box-shadow:0 0 0 0 var(--acc)}}
+.ghost{animation:fl 9s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(24px) rotate(8deg)}}
+.btn.pri{box-shadow:0 0 0 0 var(--glow);position:relative}.btn.pri:hover{box-shadow:0 0 40px 4px var(--glow)}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.stat>div{padding:2.2rem 28px;border-right:1px solid var(--line)}.stat>div:last-child{border:0}.stat b{font-size:clamp(2rem,4vw,3rem);font-weight:300;letter-spacing:-.04em;color:var(--acc);display:block;line-height:1}.stat span{color:var(--mut);font-size:.82rem}
+.mq{overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg);padding:1.1rem 0;white-space:nowrap}.mq div{display:inline-flex;gap:3rem;animation:mq 30s linear infinite;font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.mq span:before{content:"";display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:1rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cols>div{position:relative;transition:background .3s,transform .3s;transform-style:preserve-3d}.cols>div:hover{background:var(--bg2)}.cols>div:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--acc);transition:width .5s}.cols>div:hover:before{width:100%}
+.steps>div{transition:.3s}.steps>div:hover{border-color:var(--acc);transform:translateY(-6px)}
+.dark{position:relative;overflow:hidden}.dark:after{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(118,185,0,.22),transparent 65%);pointer-events:none}
+.dark .wrap{position:relative;z-index:2}.dark .steps div{border-color:#3a4046}
+.card,.chk,.ph,.q,.stats>div{transition:border-color .25s,transform .25s,box-shadow .25s}.card.cl:hover{box-shadow:0 12px 30px rgba(118,185,0,.12)}
+.pbar i.c{background:linear-gradient(90deg,var(--accd),var(--acc));box-shadow:0 0 10px rgba(118,185,0,.5)}
+@media(max-width:900px){.stat{grid-template-columns:1fr 1fr}}
